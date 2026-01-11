@@ -1,0 +1,35 @@
+import kotlin.random.Random
+
+fun main() {
+    val secretNumber = Random.nextInt(1, 100)
+    var guess: Int
+    var attempts = 0
+
+    println("-------------------------")
+    println("Welcome to Guess the Number!")
+    println("I have chosen a number between 1 and 99.")
+    println("Try to guess it!")
+    println("-------------------------")
+    println()
+
+    do {
+        print("Enter your guess: ")
+        guess = readLine()!!.toInt()
+        attempts += 1
+
+        if (guess > secretNumber) {
+            println("Too high! Try again.")
+        } else if (guess < secretNumber) {
+            println("Too low! Try again.")
+        } else {
+            println("🎉 You guessed it! YAY")
+        }
+
+        println("Attempts so far: $attempts")
+        println("-------------------------")
+        println()
+
+    } while (guess != secretNumber)
+
+    println("Congratulations! You found the number $secretNumber in $attempts attempts!")
+}
